@@ -1,0 +1,39 @@
+{
+    "version": "0.6.20",
+    "description": "Terminal, editor and diff cards on an infinite zoomable canvas. Experimental on Windows.",
+    "homepage": "https://infiniterm.app",
+    "license": {
+        "identifier": "Proprietary",
+        "url": "https://github.com/ekinertac/infiniterm/blob/master/LICENSE.txt"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/ekinertac/infiniterm/releases/download/v0.6.20/infiniterm-0.6.20-1875-x86_64.zip",
+            "hash": "9ed20a601495c0a0aba6a61fa93fa654196ad8fbae528caacaa33fdfd0fa37e2",
+            "extract_dir": "infiniterm-0.6.20-1875-x86_64"
+        }
+    },
+    "bin": "ift.exe",
+    "shortcuts": [
+        [
+            "infiniterm.exe",
+            "infiniterm"
+        ]
+    ],
+    "checkver": {
+        "url": "https://github.com/ekinertac/infiniterm/releases/latest/download/latest-windows.json",
+        "regex": "infiniterm-([\\d.]+)-(?<build>\\d+)-x86_64\\.zip"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/ekinertac/infiniterm/releases/download/v$version/infiniterm-$version-$matchBuild-x86_64.zip",
+                "hash": {
+                    "url": "https://github.com/ekinertac/infiniterm/releases/latest/download/latest-windows.json",
+                    "jsonpath": "$.sha256"
+                },
+                "extract_dir": "infiniterm-$version-$matchBuild-x86_64"
+            }
+        }
+    }
+}
