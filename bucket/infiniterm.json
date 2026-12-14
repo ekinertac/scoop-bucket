@@ -1,5 +1,5 @@
 {
-    "version": "0.6.22",
+    "version": "0.6.23",
     "description": "Terminal, editor and diff cards on an infinite zoomable canvas. Experimental on Windows.",
     "homepage": "https://infiniterm.app",
     "license": {
@@ -8,9 +8,9 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/ekinertac/infiniterm/releases/download/v0.6.22/infiniterm-0.6.22-1901-x86_64.zip",
-            "hash": "81e42bd05a96f6b1fdff749c7f3df2be1b252119998ab8bfa1fc369044571a2d",
-            "extract_dir": "infiniterm-0.6.22-1901-x86_64"
+            "url": "https://github.com/ekinertac/infiniterm/releases/download/v0.6.23/infiniterm-0.6.23-1906-x86_64.zip",
+            "hash": "1e79303b42201a173e4237cfc4432e4db15fc6bf3cef0e89a878bf57589294b0",
+            "extract_dir": "infiniterm-0.6.23-1906-x86_64"
         }
     },
     "bin": "ift.exe",
