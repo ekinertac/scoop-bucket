@@ -1,0 +1,46 @@
+{
+    "version": "0.1.0",
+    "description": "macOS-style app switcher: alt+tab between apps, alt+tilde between windows of one app.",
+    "homepage": "https://github.com/ekinertac/alttab",
+    "license": "MIT",
+    "notes": [
+        "Start alttab from the Start menu, then turn on 'Start with Windows' in its tray menu.",
+        "Before updating, quit alttab from the tray. Start it again afterwards."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/ekinertac/alttab/releases/download/v0.1.0/alttab-v0.1.0-x86_64.zip",
+            "hash": "b2ff23e2d63dd9818ba524f15be1b8d8666ea008fe4db9d4a7b252c017f202c4"
+        },
+        "arm64": {
+            "url": "https://github.com/ekinertac/alttab/releases/download/v0.1.0/alttab-v0.1.0-aarch64.zip",
+            "hash": "bc7be4330bafcf77e51b336202c29df99830ab30256f52cf0618eb8bb9e72403"
+        }
+    },
+    "shortcuts": [
+        [
+            "alttab.exe",
+            "alttab"
+        ]
+    ],
+    "pre_uninstall": [
+        "if ($cmd -eq 'uninstall') {",
+        "    $task = Get-ScheduledTask -TaskName 'alttab' -TaskPath '\\' -ErrorAction Ignore | Where-Object { $_.Actions.Execute -like \"*$(Split-Path $dir)\\*\" }",
+        "    if ($task) {",
+        "        try { $task | Unregister-ScheduledTask -Confirm:$false -ErrorAction Stop }",
+        "        catch { warn \"Could not remove the 'alttab' startup task. From an admin terminal run: schtasks /delete /tn alttab /f\" }",
+        "    }",
+        "}"
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/ekinertac/alttab/releases/download/v$version/alttab-v$version-x86_64.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/ekinertac/alttab/releases/download/v$version/alttab-v$version-aarch64.zip"
+            }
+        }
+    }
+}
